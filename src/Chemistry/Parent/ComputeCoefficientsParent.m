@@ -1,4 +1,4 @@
-function [kr, mu, D] = ComputeCoefficientsParent(E,Te,T,N,r_interfaces,r_nodes,MuConst,IonTemp)
+function [kr, mu, D] = ComputeCoefficientsParent(E,Te,T,N,r_interfaces,r_nodes,MuConst)
 %COMPUTECOEFFICIENTSPARENT Compute the reaction coefficients and transport properties according to
 %the Parent Model
 
@@ -28,10 +28,6 @@ D(:,[4,5,6]) = mu(:,[4,5,6]) .* T / 11600;
 D(:,2) = D(:,4);
 D(:,3) = D(:,5);
 
-% effective temperature of O2- for ion-neutral collisions
-mu_O2m_c = interp1(r_interfaces,mu(:,6),r_nodes);
-Teff_O2m = ComputeTeffIon(Ec,mu_O2m_c,T,32,28.8,28.8,IonTemp);
-
 kr(:,1) = exp(-0.0105809*log(abs(Ec)/N).^2 - 2.40411e-75*log(abs(Ec)/N).^46) * 1e-6;
 kr(:,2) = exp(-0.0102785*log(abs(Ec)/N).^2 - 2.42260e-75*log(abs(Ec)/N).^46) * 1e-6;
 kr(:,3) = 2.0e-7*(300./(Tec*11600)).^0.7 * 1e-6;
@@ -44,6 +40,6 @@ kr(:,9) = 2.0e-25*(300./Tc).^2.5 * 1e-12;
 kr(:,10) = 2.0e-25*(300./Tc).^2.5 * 1e-12;
 kr(:,11) = 1.4e-29*(300./(Tec*11600)).*exp(-600./Tc).*exp(700*((Tec*11600)-Tc)./((Tec*11600).*Tc)) * 1e-12;
 kr(:,12) = 1.07e-31*(300./(Tec*11600)).^2.*exp(-70./Tc).*exp(1500*((Tec*11600)-Tc)./((Tec*11600).*Tc)) * 1e-12;
-kr(:,13) = 8.6e-10*exp(-6030./Teff_O2m).*(1-exp(-1570./Teff_O2m)) * 1e-6; % Parent detachment rate
+kr(:,13) = 8.6e-10*exp(-6030./Tc).*(1-exp(-1570./Tc)) * 1e-6; % Parent detachment rate
 
 end

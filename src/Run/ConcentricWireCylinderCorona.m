@@ -127,10 +127,10 @@ elseif p.BC == "GorinII"
 end
 
 if p.Kin_model == "Parent"
-    fComputeCoefficients = @(E, Te) ComputeCoefficientsParent(E,Te,p.T_GAS,N,r_interfaces,r_nodes,p.MuConst,p.IonTemp);
+    fComputeCoefficients = @(E, Te) ComputeCoefficientsParent(E,Te,p.T_GAS,N,r_interfaces,r_nodes,p.MuConst);
     fComputeOmega = @(n, kr, E) ComputeOmegaParent(n, kr, E, fComputePhotoSource, p.Const_Omega);
 elseif p.Kin_model == "ParentConst"
-    fComputeCoefficients = @(E, Te) ComputeCoefficientsParentConst(E,Te,p.T_GAS,N,r_interfaces,r_nodes,p.MuConst,p.IonTemp);
+    fComputeCoefficients = @(E, Te) ComputeCoefficientsParentConst(E,Te,p.T_GAS,N,r_interfaces,r_nodes,p.MuConst);
     fComputeOmega = @(n, kr, E) ComputeOmegaParentConst(n, kr, E, N, fComputePhotoSource, p.Const_Omega);
 elseif p.Kin_model == "Kozhevnikov"
     E_k1_k2 = load(fullfile("DATA","E_k1_k2.csv"));
