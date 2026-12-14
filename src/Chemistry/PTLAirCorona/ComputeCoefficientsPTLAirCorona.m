@@ -63,7 +63,7 @@ kr(:,21) = 4.2E-9 * exp(-5.6./Tec) * 1E-6;
 kr(:,22) = 1.0E-7 * 1E-6; % Kozhevnikov et al. (2023), Table 1, R19
 kr(:,23) = 2.0E-25 * 1E-12; % Kozhevnikov et al. (2023), Table 1, R20-R21
 kr(:,24) = 2.0E-25 * 1E-12; % Kozhevnikov et al. (2023), Table 1, R20-R21
-kr(:,25) = k_det; % O2- + N2 -> e + N2 + O2, same rate as R13
+kr(:,25) = 2.2e-19 * 1e-6; % O2- + N2 -> e + N2 + O2, Kozhevnikov et al. (2023)
 kr(:,26) = 1E-11 * 1E-6; % N2+ + O2 -> N2 + O2+, charge transfer (Kozhevnikov)
 
 end
