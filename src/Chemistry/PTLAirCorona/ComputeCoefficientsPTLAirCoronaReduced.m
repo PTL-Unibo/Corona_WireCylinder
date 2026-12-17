@@ -40,21 +40,21 @@ D(:,3) = 2.1e-5;
 D(:,7) = 3.2e-5;
 D(:,8) = 2.9e-5;
 
-% O2- detachment (Parent et al. 2014, Table 2, reaction 6)
-k_det = 8.6e-10*exp(-6030./Tc).*(1-exp(-1570./Tc)) * 1e-6;
+% field-dependent O2- detachment, Pancheshnyi (2013), DOI: 10.1088/0022-3727/46/15/155201
+k_det = 1.24e-11*exp(-(179./(8.8+abs(Ec)/N*1e21)).^2) * 1e-6;
 
 % ionization rates from the look-up table of the 9-species model
 [kr(:,1), kr(:,2)] = fCompute_k1_k2(Ec);                       % R1, R2 (full: R1, R2)
 kr(:,3) = 1.4e-29*(300./(Tec*11600)).*exp(-600./Tc).*exp(700*((Tec*11600)-Tc)./((Tec*11600).*Tc)) * 1e-12; % full: R11
 kr(:,4) = 1.07e-31*(300./(Tec*11600)).^2.*exp(-70./Tc).*exp(1500*((Tec*11600)-Tc)./((Tec*11600).*Tc)) * 1e-12; % full: R12
-kr(:,5) = k_det; % full: R13, Parent et al. (2014)
+kr(:,5) = k_det; % full: R13, Pancheshnyi (2013)
 kr(:,6) = 2.4E-30 * 1E-12;                                     % full: R17
 kr(:,7) = 2.4E-30 * 1E-12;                                     % full: R18
 kr(:,8) = 1.7E-13 * 1E-6;                                      % full: R19
 kr(:,9) = 1.0E-7 * 1E-6;                                       % full: R22, Kozhevnikov et al. (2023), Table 1, R19
 kr(:,10) = 2.0E-25 * 1E-12;                                    % full: R23, Kozhevnikov et al. (2023), Table 1, R20
 kr(:,11) = 2.0E-25 * 1E-12;                                    % full: R24, Kozhevnikov et al. (2023), Table 1, R20
-kr(:,12) = 2.2e-19 * 1e-6; % full: R25, Kozhevnikov et al. (2023)
+kr(:,12) = k_det; % full: R25, Pancheshnyi (2013)
 kr(:,13) = 1E-11 * 1E-6;                                       % full: R26, N2+ + O2 -> N2 + O2+, charge transfer (Kozhevnikov)
 
 end

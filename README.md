@@ -22,7 +22,7 @@ The electric field is obtained by solving Poisson’s equation for the electric 
 a **3-species, 4-reaction model** (`'Townsend'`) [Morrow & Lowke, 1997] including e, ion+, and ion-;  
 a **6-species, 13-reaction model** (`'Parent'`) [Parent et al., 2014] including e, N₂, O₂, N₂⁺, O₂⁺, and O₂⁻;  
 a **9-species, 26-reaction model** (`'Kozhevnikov'`) [Kozhevnikov et al., 2023] that adds N, O, and O₄⁺ to the previous scheme;  
-the **PTL-AirCorona** model (`'PTL-AirCorona'`), a 9-species, 26-reaction scheme proposed by the authors, with O₂⁻ detachment on O₂ from [Parent et al., 2014] and on N₂ from [Kozhevnikov et al., 2023], and electron transport coefficients from LoKI-B;  
+the **PTL-AirCorona** model (`'PTL-AirCorona'`), a 9-species, 26-reaction scheme proposed by the authors, with field-dependent O₂⁻ detachment from [Pancheshnyi, 2013], and electron transport coefficients from LoKI-B;  
 and its reduced version (`'PTL-AirCorona_reduced'`), with 13 reactions and the charged species e, N₂⁺, O₂⁺, O₂⁻, and O₄⁺, which gives the same results as the full scheme.
 
 Photoionization is included through a Helmholtz-based approximation [Bourdon et al., 2007].
@@ -116,6 +116,9 @@ https://doi.org/10.1016/j.jcp.2013.11.029
 
 Kozhevnikov, V. Y., et al. (2023). Key modes of ignition and maintenance of corona discharge in air. *Energies*, 16(13), 4861.  
 https://doi.org/10.3390/en16134861
+
+Pancheshnyi, S. (2013). Effective ionization rate in nitrogen–oxygen mixtures. *Journal of Physics D: Applied Physics*, 46(15), 155201.  
+https://doi.org/10.1088/0022-3727/46/15/155201
 
 Bourdon, A., Pasko, V. P., Liu, N. Y., Célestin, S., Ségur, P., & Marode, E. (2007). Efficient models for photoionization produced by non-thermal gas discharges in air based on radiative transfer and the Helmholtz equations. *Plasma Sources Science and Technology*, 16(3), 656.  
 https://doi.org/10.1088/0963-0252/16/3/026
