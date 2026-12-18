@@ -1,6 +1,6 @@
 function [kr, mu, D] = ComputeCoefficientsPTLAirCoronaReduced(E,Te,T,fCompute_k1_k2,LUT,N,r_interfaces,r_nodes,MuConst)
 %COMPUTECOEFFICIENTSPTLAIRCORONAREDUCED Compute the reaction coefficients and transport properties
-%of the reduced PTL-AirCorona kinetic scheme (13 reactions, charged species e, N2+, O2+, O2-, O4+).
+%of the reduced PTL-AirCorona kinetic scheme (14 reactions, charged species e, N2+, O2+, O2-, O4+).
 %   It is obtained from the full PTL-AirCorona scheme by removing reactions R3-R10, R14-R16, R20
 %   and R21. Column j of kr corresponds to reaction R(j) of the reduced scheme; the number of the
 %   same reaction in the full scheme is reported in the comments. Transport properties are the same
@@ -11,7 +11,7 @@ Ec = interp1(r_interfaces,E,r_nodes);
 Tc = T;
 Tec = interp1(r_interfaces,Te,r_nodes);
 
-kr = zeros(size(Ec,1), 13);
+kr = zeros(size(Ec,1), 14);
 mu = zeros(size(Ec,1)+1, 9);
 D = zeros(size(Ec,1)+1, 9);
 
@@ -56,5 +56,7 @@ kr(:,10) = 2.0E-25 * 1E-12;                                    % full: R23, Kozh
 kr(:,11) = 2.0E-25 * 1E-12;                                    % full: R24, Kozhevnikov et al. (2023), Table 1, R20
 kr(:,12) = k_det; % full: R25, Pancheshnyi (2013)
 kr(:,13) = 1E-11 * 1E-6;                                       % full: R26, N2+ + O2 -> N2 + O2+, charge transfer (Kozhevnikov)
+EN_att = abs(Ec)/N*1e21;
+kr(:,14) = MyInterp1(LUT(:,1),LUT(:,5),EN_att) .* MyInterp1(LUT(:,1),LUT(:,2),EN_att) .* abs(Ec) / (0.2116*N); % full: R27, dissociative attachment (LoKI-B)
 
 end

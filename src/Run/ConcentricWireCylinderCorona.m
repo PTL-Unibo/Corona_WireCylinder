@@ -38,9 +38,9 @@ elseif p.Kin_model == "Kozhevnikov"
     n0 = [0.001e13, 0.7884*N, 0.2116*N, 0.333e13, 0.233e13, 0.999e13, 1e10, 1e10, 0.433e13];
 elseif p.Kin_model == "PTL-AirCorona" || p.Kin_model == "PTL-AirCorona_reduced"
     if p.Kin_model == "PTL-AirCorona"
-        nr = 26;
+        nr = 27;
     else
-        nr = 13;
+        nr = 14;
     end
     qs = [-1, 0, 0, 1, 1, -1, 0, 0, 1];
     s_names = ["e", "N2", "O2", "N2+", "O2+", "O2-", "O", "N", "O4+"];

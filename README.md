@@ -22,8 +22,8 @@ The electric field is obtained by solving Poisson’s equation for the electric 
 a **3-species, 4-reaction model** (`'Townsend'`) [Morrow & Lowke, 1997] including e, ion+, and ion-;  
 a **6-species, 13-reaction model** (`'Parent'`) [Parent et al., 2014] including e, N₂, O₂, N₂⁺, O₂⁺, and O₂⁻;  
 a **9-species, 26-reaction model** (`'Kozhevnikov'`) [Kozhevnikov et al., 2023] that adds N, O, and O₄⁺ to the previous scheme;  
-the **PTL-AirCorona** model (`'PTL-AirCorona'`), a 9-species, 26-reaction scheme proposed by the authors, with field-dependent O₂⁻ detachment from [Pancheshnyi, 2013], and electron transport coefficients from LoKI-B;  
-and its reduced version (`'PTL-AirCorona_reduced'`), with 13 reactions and the charged species e, N₂⁺, O₂⁺, O₂⁻, and O₄⁺, which gives the same results as the full scheme.
+the **PTL-AirCorona** model (`'PTL-AirCorona'`), a 9-species, 27-reaction scheme proposed by the authors, with field-dependent O₂⁻ detachment from [Pancheshnyi, 2013], dissociative attachment to O₂ (O⁻ lumped into O₂⁻), and electron transport coefficients and attachment coefficient from LoKI-B;  
+and its reduced version (`'PTL-AirCorona_reduced'`), with 14 reactions and the charged species e, N₂⁺, O₂⁺, O₂⁻, and O₄⁺, which gives the same results as the full scheme.
 
 Photoionization is included through a Helmholtz-based approximation [Bourdon et al., 2007].
 

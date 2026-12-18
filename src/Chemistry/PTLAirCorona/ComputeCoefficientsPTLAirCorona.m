@@ -1,13 +1,13 @@
 function [kr, mu, D] = ComputeCoefficientsPTLAirCorona(E,Te,T,fCompute_k1_k2,LUT,N,r_interfaces,r_nodes,MuConst)
 %COMPUTECOEFFICIENTSPTLAIRCORONA Compute the reaction coefficients and transport properties of the
-%PTL-AirCorona kinetic scheme (9 species, 26 reactions)
+%PTL-AirCorona kinetic scheme (9 species, 27 reactions)
 
 Ec = interp1(r_interfaces,E,r_nodes);
 
 Tc = T;
 Tec = interp1(r_interfaces,Te,r_nodes);
 
-kr = zeros(size(Ec,1), 26);
+kr = zeros(size(Ec,1), 27);
 mu = zeros(size(Ec,1)+1, 9);
 D = zeros(size(Ec,1)+1, 9);
 
@@ -65,5 +65,9 @@ kr(:,23) = 2.0E-25 * 1E-12; % Kozhevnikov et al. (2023), Table 1, R20-R21
 kr(:,24) = 2.0E-25 * 1E-12; % Kozhevnikov et al. (2023), Table 1, R20-R21
 kr(:,25) = k_det; % O2- + N2 -> e + N2 + O2, Pancheshnyi (2013)
 kr(:,26) = 1E-11 * 1E-6; % N2+ + O2 -> N2 + O2+, charge transfer (Kozhevnikov)
+% dissociative attachment e + O2 -> O- + O, with O- lumped into O2- (e + O2 -> O2-):
+% nu_att = eta*mu_e*E from the LoKI-B look-up table, kr = nu_att/n_O2
+EN_att = abs(Ec)/N*1e21;
+kr(:,27) = MyInterp1(LUT(:,1),LUT(:,5),EN_att) .* MyInterp1(LUT(:,1),LUT(:,2),EN_att) .* abs(Ec) / (0.2116*N);
 
 end
