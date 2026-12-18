@@ -25,6 +25,8 @@ a **9-species, 26-reaction model** (`'Kozhevnikov'`) [Kozhevnikov et al., 2023] 
 the **PTL-AirCorona** model (`'PTL-AirCorona'`), a 9-species, 27-reaction scheme proposed by the authors, with field-dependent O₂⁻ detachment from [Pancheshnyi, 2013], dissociative attachment to O₂ (O⁻ lumped into O₂⁻), and electron transport coefficients and attachment coefficient from LoKI-B;  
 and its reduced version (`'PTL-AirCorona_reduced'`), with 14 reactions and the charged species e, N₂⁺, O₂⁺, O₂⁻, and O₄⁺, which gives the same results as the full scheme.
 
+The secondary electron emission coefficient is `opts.gamma_II = 1e-2` by default; with `'PTL-AirCorona'` and `'PTL-AirCorona_reduced'` it is set to `1e-3`, unless `opts.gamma_II` is given explicitly.
+
 Photoionization is included through a Helmholtz-based approximation [Bourdon et al., 2007].
 
 ## Numerical implementation

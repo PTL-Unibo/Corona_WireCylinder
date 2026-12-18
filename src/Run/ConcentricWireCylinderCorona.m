@@ -10,6 +10,13 @@ for folder_name = fieldnames(opts)'
     p.(folder_name{1}) = opts.(folder_name{1});
 end
 
+% PTL-AirCorona: default SEE coefficient gamma = 1e-3 (field-dependent O2-
+% detachment releases part of the SEE electrons attached in the low-field
+% region); an explicit opts.gamma_II overrides it
+if (p.Kin_model == "PTL-AirCorona" || p.Kin_model == "PTL-AirCorona_reduced") && ~isfield(opts,"gamma_II")
+    p.gamma_II = 1e-3;
+end
+
 BCel_val = [1; 0];
 
 %-----------------Chemistry--------------------
